@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<title>LimeProxy</title>
+	<link rel="shortcut icon" href="favicon.png">
+
+	<!-- Scramjet -->
+	<script src="/scram/scramjet.all.js"></script>
+	<script src="/baremux/index.js"></script>
+
+	<!-- LimeProxy -->
+	<link rel="stylesheet" href="index.css">
+	<script src="register-sw.js" defer></script>
+	<script src="search.js" defer></script>
+	<script src="index.js" defer></script>
+</head>
+
+<body>
+
+	<div class="background"></div>
+
+	<!-- TOP BROWSER BAR -->
+	<header id="topbar">
+
+		<!-- Logo -->
+		<div id="lime-logo">
+			<span class="logo-icon">L</span>
+			<span>LimeProxy</span>
+		</div>
+
+		<!-- Browser controls -->
+		<div id="browser-bar">
+
+			<button id="back-btn" title="Back">
+				<img src="backforwardicon.png" alt="backforwardicon"
+				width="25">
+			</button>
+			<button id="forward-btn" title="Forward">
+				<img src="backforwardicon.png" alt="backforwardicon" class="forward-btn"
+				width="25">
+			</button>
+			<button id="reload-btn" title="Reload">
+				<img src="refresh.png" alt="refresh"
+				width="25">
+			</button>
+
+			<form id="url-form">
+				<input
+					id="url-bar"
+					type="text"
+					placeholder="Search or enter a URL..."
+					autocomplete="off"
+					spellcheck="false"
+				>
+			</form>
+
+		</div>
+
+	</header>
+
+
+	<!-- LANDING PAGE -->
+
+	<main>
+
+		<section class="hero">
+
+			<div class="badge">
+				WEB PROXY
+			</div>
+
+			<h1>
+				Browse the web.
+				<span>Freely.</span>
+			</h1>
+
+			<p class="subtitle">
+				A fast, minimal web proxy.
+			</p>
+
+
+			<!-- Main Scramjet search form -->
+
+			<form id="sj-form">
+
+				<input
+	id="sj-search-engine"
+	value="https://duckduckgo.com/?q=%s"
+	type="hidden"
+>
+				
+
+				<div class="search-box">
+
+					<span class="search-icon">
+
+						<img src="search.png" alt="search"
+						width="25">
+
+					</span>
+
+					<input
+						id="sj-address"
+						type="text"
+						placeholder="Search or enter a URL..."
+						autocomplete="off"
+						spellcheck="false"
+					>
+
+					<button type="submit">
+						Go
+					</button>
+
+				</div>
+
+			</form>
+
+
+			<!-- Scramjet errors -->
+
+			<div class="error">
+				<p id="sj-error"></p>
+				<pre id="sj-error-code"></pre>
+			</div>
+
+
+			<!-- Quick links -->
+
+			<div class="quick-links">
+
+				<button
+					onclick="document.getElementById('sj-address').value='https://www.tiktok.com'; document.getElementById('sj-form').requestSubmit()">
+					Tiktok
+				</button>
+
+				<button
+					onclick="document.getElementById('sj-address').value='https://www.youtube.com'; document.getElementById('sj-form').requestSubmit()">
+					YouTube (broken)
+				</button>
+
+				<button
+					onclick="document.getElementById('sj-address').value='https://github.com'; document.getElementById('sj-form').requestSubmit()">
+					GitHub
+				</button>
+
+			</div>
+
+		</section>
+
+	</main>
+
+
+	<!-- FOOTER -->
+
+<footer>
+	<div class="footer-left">
+		<span>Made By Erivlo,</span>
+		<span>Powered by Scramjet</span>
+	</div>
+
+	<div class="footer-links">
+		<a href="https://discord.gg/6J3cUdWWnh" target="_blank" rel="noopener noreferrer">
+			Discord
+		</a>
+
+		<a href="https://github.com/MercuryWorkshop/scramjet" target="_blank" rel="noopener noreferrer">
+			GitHub
+		</a>
+
+		<a href="/credits.html">
+			Credits
+		</a>
+	</div>
+</footer>

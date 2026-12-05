@@ -1,0 +1,254 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LimeProxy</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: #080b08;
+            color: #eaffea;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Background glow */
+        body::before {
+            content: "";
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: #b6ff00;
+            filter: blur(180px);
+            opacity: 0.12;
+            border-radius: 50%;
+            top: -200px;
+            left: -150px;
+        }
+
+        .container {
+            width: min(850px, 90%);
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 64px;
+            font-weight: 800;
+            letter-spacing: -4px;
+            color: #b6ff00;
+            text-shadow: 0 0 25px rgba(182, 255, 0, 0.35);
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #788078;
+            margin-bottom: 35px;
+        }
+
+        .search-box {
+            display: flex;
+            padding: 7px;
+            background: #111611;
+            border: 1px solid #283028;
+            border-radius: 16px;
+            box-shadow:
+                0 0 0 1px rgba(182, 255, 0, 0.03),
+                0 15px 50px rgba(0, 0, 0, 0.4);
+            transition: 0.2s;
+        }
+
+        .search-box:focus-within {
+            border-color: #b6ff00;
+            box-shadow:
+                0 0 25px rgba(182, 255, 0, 0.12),
+                0 15px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        #url {
+            flex: 1;
+            min-width: 0;
+            padding: 17px;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: white;
+            font-size: 16px;
+        }
+
+        #url::placeholder {
+            color: #596159;
+        }
+
+        button {
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        #go {
+            padding: 0 27px;
+            border-radius: 11px;
+            background: #b6ff00;
+            color: #0a0d0a;
+        }
+
+        #go:hover {
+            background: #c8ff40;
+            transform: translateY(-1px);
+            box-shadow: 0 0 20px rgba(182, 255, 0, 0.25);
+        }
+
+        .quick-links {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .quick-links button {
+            padding: 9px 15px;
+            border-radius: 9px;
+            background: #111611;
+            border: 1px solid #283028;
+            color: #aab2aa;
+        }
+
+        .quick-links button:hover {
+            color: #b6ff00;
+            border-color: #526052;
+        }
+
+        .status {
+            margin-top: 45px;
+            color: #4f574f;
+            font-size: 13px;
+        }
+
+        .dot {
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            background: #b6ff00;
+            border-radius: 50%;
+            margin-right: 7px;
+            box-shadow: 0 0 10px #b6ff00;
+        }
+
+        /* Mobile */
+        @media (max-width: 600px) {
+            .logo {
+                font-size: 48px;
+            }
+
+            .search-box {
+                flex-direction: column;
+                gap: 7px;
+            }
+
+            #go {
+                padding: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <div class="logo">LimeProxy</div>
+
+        <div class="subtitle">
+            Browse the web, your way.
+        </div>
+
+        <div class="search-box">
+            <input
+                id="url"
+                type="text"
+                placeholder="Enter a URL..."
+                autocomplete="off"
+            >
+
+            <button id="go">GO →</button>
+        </div>
+
+        <div class="quick-links">
+            <button onclick="openSite('https://example.com')">
+                Example
+            </button>
+
+            <button onclick="openSite('https://wikipedia.org')">
+                Wikipedia
+            </button>
+
+            <button onclick="openSite('https://github.com')">
+                GitHub
+            </button>
+        </div>
+
+        <div class="status">
+            <span class="dot"></span>
+            Proxy ready
+        </div>
+
+    </main>
+
+    <script>
+        const input = document.getElementById("url");
+        const goButton = document.getElementById("go");
+
+        function openSite(url) {
+            if (!url.startsWith("http://") &&
+                !url.startsWith("https://")) {
+                url = "https://" + url;
+            }
+
+            /*
+             * TEMPORARY:
+             * This opens the URL normally.
+             *
+             * Later, replace this with your
+             * Scramjet proxy navigation code.
+             */
+
+            window.location.href = url;
+        }
+
+        function go() {
+            const url = input.value.trim();
+
+            if (!url) {
+                input.focus();
+                return;
+            }
+
+            openSite(url);
+        }
+
+        goButton.addEventListener("click", go);
+
+        input.addEventListener("keydown", function(event) {
+            if (event.key === "Enter") {
+                go();
+            }
+        });
+    </script>
+
+</body>
+</html>
+```
